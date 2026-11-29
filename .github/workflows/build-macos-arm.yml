@@ -5,9 +5,11 @@ on:
   push:
     branches:
       - touchpad-click-only
+    tags:
+      - 'touchpad-v*'
 
 permissions:
-  contents: read
+  contents: write # attach builds to touchpad-v* releases
 
 jobs:
   build-mac_arm64_github:
@@ -80,3 +82,10 @@ jobs:
           path: chiaki-ng.dmg
           if-no-files-found: error
           retention-days: 7
+
+      - name: Attach to release
+        if: startsWith(github.ref, 'refs/tags/touchpad-v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            chiaki-ng.dmg
