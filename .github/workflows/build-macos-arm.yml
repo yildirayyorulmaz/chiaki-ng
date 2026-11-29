@@ -2,6 +2,9 @@ name: Build chiaki-ng macOSX arm64
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - touchpad-click-only
 
 permissions:
   contents: read
