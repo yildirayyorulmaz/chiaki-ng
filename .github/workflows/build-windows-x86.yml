@@ -18,7 +18,7 @@ jobs:
       CXX: clang-cl.exe
       VULKAN_SDK: C:\VulkanSDK\
       triplet: x64-windows
-      vcpkg_baseline: 42bb0d9e8d4cf33485afb9ee2229150f79f61a1f
+      vcpkg_baseline: 9eec002df1cd109f8f104cd966a763daf9751489 # 2026.10.16
       dep_folder: deps
       libplacebo_tag: v7.387.0
       # CMake 4 on the runner refuses old cmake_minimum_required() calls (json-c in vcpkg)
