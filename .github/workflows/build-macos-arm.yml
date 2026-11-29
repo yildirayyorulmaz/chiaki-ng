@@ -5,11 +5,10 @@ on:
   push:
     branches:
       - touchpad-click-only
-    tags:
-      - 'touchpad-v*'
+      - release-touchpad
 
 permissions:
-  contents: write # attach builds to touchpad-v* releases
+  contents: write # publish the touchpad-v* release from the release-touchpad branch
 
 jobs:
   build-mac_arm64_github:
@@ -84,8 +83,13 @@ jobs:
           retention-days: 7
 
       - name: Attach to release
-        if: startsWith(github.ref, 'refs/tags/touchpad-v')
+        if: github.ref == 'refs/heads/release-touchpad'
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: touchpad-v1.10.1-1
+          target_commitish: ${{ github.sha }}
+          name: chiaki-ng 1.10.1 + Touchpad Click Only (unofficial)
+          body_path: .github/touchpad-release-notes.md
+          prerelease: true
           files: |
             chiaki-ng.dmg
